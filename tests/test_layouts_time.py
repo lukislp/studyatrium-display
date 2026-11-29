@@ -187,13 +187,13 @@ class TestMonth:
         assert month.month_title(data, month.TEXT["de"], DE) == "MONATSZIEL · September 2026"
         assert month.month_title(data, month.TEXT["en"], EN) == "MONTH TARGET · September 2026"
         t = month.TEXT["de"]
-        assert (
-            month.comparison_line(data, t, DE) == "Vormonat 52,5 h · −11,5 h · Vorjahr 36 h · +5 h"
+        assert month.comparison_line(data, t, DE) == (
+            "Vormonat, gleiche Tage 52,5 h · −11,5 h · Vorjahr 36 h · +5 h"
         )
         no_year = replace(
             data, month_comparison=MonthComparison(41.0, 52.5, -11.5, False, None, None)
         )
-        assert month.comparison_line(no_year, t, DE) == "Vormonat 52,5 h · −11,5 h"
+        assert month.comparison_line(no_year, t, DE) == "Vormonat, gleiche Tage 52,5 h · −11,5 h"
         assert month.format_signed_hours(0.0, t, DE) == "±0 h"
         assert month.format_signed_hours(2.5, month.TEXT["en"], EN) == "+2.5 h"
         assert differing_fraction(render(no_year, "de", "month"), render(data, "de", "month")) > 0

@@ -41,7 +41,7 @@ TEXT: dict[str, dict[str, str]] = {
         "days_left_label": "RESTTAGE",
         "per_day": "noch {hours} h/Tag für das Minimum",
         "minimum_reached": "Minimum erreicht",
-        "previous_month": "Vormonat {hours} h",
+        "previous_month": "Vormonat, gleiche Tage {hours} h",
         "last_year": "Vorjahr {hours} h",
         "delta": "{sign}{hours} h",
     },
@@ -53,7 +53,7 @@ TEXT: dict[str, dict[str, str]] = {
         "days_left_label": "DAYS LEFT",
         "per_day": "{hours} h/day for the minimum",
         "minimum_reached": "minimum reached",
-        "previous_month": "Last month {hours} h",
+        "previous_month": "Last month, same days {hours} h",
         "last_year": "Last year {hours} h",
         "delta": "{sign}{hours} h",
     },
@@ -116,8 +116,9 @@ def format_signed_hours(delta: float, t: dict[str, str], c: dict[str, str]) -> s
 
 
 def comparison_line(data: DashboardData, t: dict[str, str], c: dict[str, str]) -> str:
-    """ "Vormonat 52,5 h · −11,5 h · Vorjahr 36 h · +5 h" (the year part only with a year
-    of data)."""
+    """ "Vormonat, gleiche Tage 52,5 h · −11,5 h · Vorjahr 36 h · +5 h" (the year part only
+    with a year of data). The server compares the month so far with the same days of the
+    previous month."""
     comparison = data.month_comparison
     parts = [
         t["previous_month"].format(
