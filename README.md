@@ -2,9 +2,9 @@
 
 (formerly StudyLife)
 
-[![CI](https://github.com/lukislp/studylife-display/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studylife-display/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lukislp/studylife-display/badge)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studylife-display) [![CodeQL](https://github.com/lukislp/studylife-display/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studylife-display/security/code-scanning)
-[![Release](https://img.shields.io/github/v/release/lukislp/studylife-display)](https://github.com/lukislp/studylife-display/releases)
-[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studylife-display)](LICENSE)
+[![CI](https://github.com/lukislp/studyatrium-display/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studyatrium-display/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lukislp/studyatrium-display/badge)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studyatrium-display) [![CodeQL](https://github.com/lukislp/studyatrium-display/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studyatrium-display/security/code-scanning)
+[![Release](https://img.shields.io/github/v/release/lukislp/studyatrium-display)](https://github.com/lukislp/studyatrium-display/releases)
+[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studyatrium-display)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB)](https://www.python.org/)
 
 A study dashboard for [StudyAtrium](https://github.com/lukislp/studylife) on a 7.5" e-paper
@@ -300,7 +300,7 @@ two small files and never calls StudyAtrium.
 `GET /api/*` and `POST /api/*` mirror everything the web interface's pages can do - the
 current layout and frame, the layout previews, a refresh, the settings, connecting the
 account - for a machine client that cannot hold a browser session cookie, such as the
-[studylife-hacs](https://github.com/lukislp/studylife-homeassistant) Home Assistant
+[studyatrium-hacs](https://github.com/lukislp/studyatrium-hacs) Home Assistant
 integration's optional "show and switch the display" feature. It is off by default and a
 second, separate opt-in from the web interface:
 
@@ -523,7 +523,7 @@ nothing.
 ## StudyAtrium setup
 
 Register the display as a client on your StudyAtrium instance through
-[studylife-developers](https://github.com/lukislp/studylife-developers), once:
+[studyatrium-developers](https://github.com/lukislp/studyatrium-developers), once:
 
 | Field | Value |
 | --- | --- |
@@ -604,17 +604,17 @@ No SSH session and no installer are needed; the Wi-Fi, hostname, user and SSH se
 through the Raspberry Pi Imager as for any other Raspberry Pi OS card.
 
 1. **Download** `studylife-display-<version>.img.xz` (and its `.sha256`) from the
-   [latest release](https://github.com/lukislp/studylife-display/releases/latest).
+   [latest release](https://github.com/lukislp/studyatrium-display/releases/latest).
    `sha256sum -c studylife-display-<version>.img.xz.sha256` checks it; the release also
    carries a build-provenance attestation (`gh attestation verify <file> --repo
-   lukislp/studylife-display`) and the lists of the Python and apt packages inside.
+   lukislp/studyatrium-display`) and the lists of the Python and apt packages inside.
 2. **Flash it** with the [Raspberry Pi Imager](https://www.raspberrypi.com/software/): choose
    *Use custom* and pick the `.img.xz`. Alternatively start the Imager with this project's
    repository file, which lists the image as an operating system of its own (unofficial: it
    is not in the Imager's built-in list):
 
    ```bash
-   rpi-imager --repo https://github.com/lukislp/studylife-display/releases/latest/download/os-list.json
+   rpi-imager --repo https://github.com/lukislp/studyatrium-display/releases/latest/download/os-list.json
    ```
 
 3. **Customise** in the Imager's OS customisation dialog: hostname, user and password,
@@ -707,7 +707,7 @@ The manual route, for a Pi that is already running or when you want to follow `m
 
    ```bash
    sudo apt-get install -y git
-   git clone https://github.com/lukislp/studylife-display.git
+   git clone https://github.com/lukislp/studyatrium-display.git
    sudo bash studylife-display/deploy/install.sh
    ```
 

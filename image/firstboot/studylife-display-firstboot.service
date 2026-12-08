@@ -1,6 +1,6 @@
 [Unit]
 Description=StudyAtrium e-paper dashboard (per-device setup on boot: TLS certificate, web token, setup.env, mDNS)
-Documentation=https://github.com/lukislp/studylife-display
+Documentation=https://github.com/lukislp/studyatrium-display
 # Image builds only (deploy/install.sh --image installs it). It runs on every boot but is
 # idempotent: each step does nothing once its result exists, so a re-run costs milliseconds.
 # Ordered after cloud-init's first stage so the hostname chosen in Raspberry Pi Imager is set

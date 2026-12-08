@@ -1,6 +1,6 @@
 [Unit]
 Description=StudyAtrium e-paper dashboard (copy the layout choice to the boot partition)
-Documentation=https://github.com/lukislp/studylife-display
+Documentation=https://github.com/lukislp/studyatrium-display
 
 [Service]
 Type=oneshot

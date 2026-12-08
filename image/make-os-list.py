@@ -21,7 +21,7 @@ import datetime
 import json
 from pathlib import Path
 
-REPO = "lukislp/studylife-display"
+REPO = "lukislp/studyatrium-display"
 DEVICES = ["pi5-64bit", "pi4-64bit", "pi3-64bit"]
 
 

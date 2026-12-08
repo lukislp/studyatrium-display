@@ -1,6 +1,6 @@
 [Unit]
 Description=StudyAtrium e-paper dashboard (web interface for switching layouts)
-Documentation=https://github.com/lukislp/studylife-display
+Documentation=https://github.com/lukislp/studyatrium-display
 After=network-online.target studylife-display-restore.service
 Wants=network-online.target studylife-display-restore.service
 
