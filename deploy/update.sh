@@ -20,7 +20,7 @@ set -euo pipefail
 PREFIX=/opt/studylife-display
 SRC="$PREFIX/src"
 VENV="$PREFIX/venv"
-REPO="lukislp/studylife-display"
+REPO="lukislp/studyatrium-display"
 API_URL="https://api.github.com/repos/$REPO/releases/latest"
 
 usage() {

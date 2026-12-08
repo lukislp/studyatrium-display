@@ -1,6 +1,6 @@
 [Unit]
 Description=StudyAtrium e-paper dashboard (one refresh)
-Documentation=https://github.com/lukislp/studylife-display
+Documentation=https://github.com/lukislp/studyatrium-display
 After=network-online.target
 Wants=network-online.target
 

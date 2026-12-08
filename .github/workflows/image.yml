@@ -223,7 +223,7 @@ jobs:
           rm -f dist/image-meta.env
           # The signed provenance bundle goes on the release too, so the image can be verified
           # from the release page alone (`gh attestation verify <img.xz> --bundle <this file>
-          # --repo lukislp/studylife-display`). OpenSSF Scorecard's Signed-Releases check
+          # --repo lukislp/studyatrium-display`). OpenSSF Scorecard's Signed-Releases check
           # recognises provenance on a release by the .intoto.jsonl suffix.
           jq -c . "$BUNDLE" > "dist/studylife-display-${TAG#v}.intoto.jsonl"
           gh release upload "$TAG" dist/* --repo "$REPO" --clobber

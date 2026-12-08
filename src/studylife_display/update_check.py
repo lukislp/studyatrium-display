@@ -22,7 +22,7 @@ import httpx
 
 log = logging.getLogger(__name__)
 
-REPOSITORY = "lukislp/studylife-display"
+REPOSITORY = "lukislp/studyatrium-display"
 LATEST_RELEASE_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 CHECK_INTERVAL = timedelta(hours=6)
 CACHE_FILE = "update_check.json"

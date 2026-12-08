@@ -125,8 +125,8 @@ log = logging.getLogger(__name__)
 SESSION_COOKIE = "studylife_display_session"
 WRONG_TOKEN_DELAY_SECONDS = 1.0
 MAX_BODY_BYTES = 64 * 1024
-README_URL = "https://github.com/lukislp/studylife-display#readme"
-README_OVERLAY_URL = "https://github.com/lukislp/studylife-display#sd-card-protection"
+README_URL = "https://github.com/lukislp/studyatrium-display#readme"
+README_OVERLAY_URL = "https://github.com/lukislp/studyatrium-display#sd-card-protection"
 TIMER_UNIT = "studylife-display.timer"
 # The auto-rule windows the settings page edits, in display order (settings.json keys).
 AUTO_WINDOW_KEYS = ("auto_review", "auto_agenda", "auto_tomorrow", "auto_quiet")

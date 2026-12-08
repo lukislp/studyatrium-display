@@ -1,6 +1,6 @@
 [Unit]
 Description=StudyAtrium e-paper dashboard (restore the layout choice from the boot partition)
-Documentation=https://github.com/lukislp/studylife-display
+Documentation=https://github.com/lukislp/studyatrium-display
 # Once per boot, after the boot partition is mounted and before anything reads settings.json.
 After=local-fs.target
 Before=studylife-display.timer studylife-display-web.service

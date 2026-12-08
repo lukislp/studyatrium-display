@@ -3,7 +3,7 @@
 #
 # Run as the `pi` user (or any sudo-capable user; the systemd unit runs as `pi`):
 #
-#   git clone https://github.com/lukislp/studylife-display.git
+#   git clone https://github.com/lukislp/studyatrium-display.git
 #   sudo bash studylife-display/deploy/install.sh
 #
 # Re-running it updates the checkout under /opt/studylife-display/src and reinstalls the
@@ -95,7 +95,7 @@ if [ "$DRY_RUN" -eq 1 ]; then
   exit 0
 fi
 
-REPO_URL="${REPO_URL:-https://github.com/lukislp/studylife-display.git}"
+REPO_URL="${REPO_URL:-https://github.com/lukislp/studyatrium-display.git}"
 PREFIX=/opt/studylife-display
 SRC="$PREFIX/src"
 VENV="$PREFIX/venv"
