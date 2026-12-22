@@ -203,7 +203,8 @@ class TestLayouts:
     def test_degree_shows_no_marker_without_an_average(self, data: DashboardData) -> None:
         none = replace(data, average_grade=None, average_grade_is_provisional=False)
         flagged = replace(none, average_grade_is_provisional=True)
-        assert differing_fraction(render(none, "de", "degree"), render(flagged, "de", "degree")) == 0.0
+        plain, marked = render(none, "de", "degree"), render(flagged, "de", "degree")
+        assert differing_fraction(plain, marked) == 0.0
 
     def test_exam_lists_the_courses_with_the_most_hours_first(self, data: DashboardData) -> None:
         names = [name for name, _ in data.course_hours]
