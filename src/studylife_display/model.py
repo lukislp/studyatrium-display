@@ -71,6 +71,7 @@ USED_FIELDS: dict[str, frozenset[str]] = {
             "ects.earned",
             "ects.total",
             "averageGrade",
+            "averageGradeIsProvisional",
             "forecast",
             "forecast.available",
             "forecast.alreadyDone",
@@ -345,6 +346,9 @@ class DashboardData:
     # gate is not met) and topic progress.
     ects: Ects
     average_grade: float | None
+    # True when the average is only a preview that does not count towards the final result
+    # (every graded course lies in a period weighted 0); False from an older server.
+    average_grade_is_provisional: bool
     forecast: Forecast
     neglected_course: NeglectedCourse | None
     topics: Topics
@@ -907,6 +911,7 @@ def build_dashboard(
         program_name=str(program_name) if program_name else None,
         ects=Ects(earned=_as_float(ects.get("earned")), total=_as_float(ects.get("total"))),
         average_grade=_optional_float(metrics.get("averageGrade")),
+        average_grade_is_provisional=metrics.get("averageGradeIsProvisional") is True,
         forecast=_forecast(metrics, tz),
         neglected_course=_neglected_course(metrics, tz),
         topics=Topics(

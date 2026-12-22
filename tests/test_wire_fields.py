@@ -48,6 +48,7 @@ VERIFIED: dict[str, frozenset[str]] = {
             "ects.earned",
             "ects.total",
             "averageGrade",
+            "averageGradeIsProvisional",
             "forecast",
             "forecast.available",
             "forecast.alreadyDone",

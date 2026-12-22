@@ -105,7 +105,11 @@ def _draw_grade_and_forecast(
         draw_text(draw, (x, GRADE_VALUE_BASELINE), t["grade_none"], fonts.body)
     else:
         grade = f"{data.average_grade:.1f}".replace(".", t["decimal"])
-        draw_text(draw, (x, GRADE_VALUE_BASELINE), grade, fonts.value)
+        end_x = draw_text(draw, (x, GRADE_VALUE_BASELINE), grade, fonts.value)
+        if data.average_grade_is_provisional:
+            draw_text(
+                draw, (end_x + 10, GRADE_VALUE_BASELINE), t["grade_provisional"], fonts.small
+            )
 
     draw_text(
         draw,
@@ -199,6 +203,8 @@ def render_pane(
         grade = t["grade_none"]
     else:
         grade = f"{data.average_grade:.1f}".replace(".", t["decimal"])
+        if data.average_grade_is_provisional:
+            grade = f"{grade} {t['grade_provisional']}"
     draw_text(draw, (left, top + PANE_GRADE_VALUE_BASELINE), grade, fonts.body)
 
     topics = data.topics

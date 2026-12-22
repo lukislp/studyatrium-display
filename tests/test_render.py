@@ -188,6 +188,23 @@ class TestLayouts:
         done = replace(data, forecast=Forecast(True, True, None, 0.0))
         assert differing_fraction(render(done, "de", "degree"), image) > 0.0
 
+    def test_degree_marks_a_provisional_average_and_leaves_a_final_one_alone(
+        self, data: DashboardData
+    ) -> None:
+        final = replace(data, average_grade=2.3, average_grade_is_provisional=False)
+        provisional = replace(final, average_grade_is_provisional=True)
+        for language in ("de", "en"):
+            for pair in (None, ("degree", "courses")):
+                layout, duo = ("degree", None) if pair is None else ("duo", pair)
+                marked = render(provisional, language, layout, duo)
+                assert marked.size == (WIDTH, HEIGHT)
+                assert differing_fraction(render(final, language, layout, duo), marked) > 0.0
+
+    def test_degree_shows_no_marker_without_an_average(self, data: DashboardData) -> None:
+        none = replace(data, average_grade=None, average_grade_is_provisional=False)
+        flagged = replace(none, average_grade_is_provisional=True)
+        assert differing_fraction(render(none, "de", "degree"), render(flagged, "de", "degree")) == 0.0
+
     def test_exam_lists_the_courses_with_the_most_hours_first(self, data: DashboardData) -> None:
         names = [name for name, _ in data.course_hours]
         hours = [hours for _, hours in data.course_hours]

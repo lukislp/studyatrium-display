@@ -341,3 +341,19 @@ class TestWeekCalendar:
         }
         data = build_dashboard(metrics, [], {}, fixed_now, tz)
         assert data.week_goal_days == ((4, "Betriebssysteme"), (6, "Algebra"))
+
+
+class TestAverageGradeProvisional:
+    def test_flag_true_is_read(self, fixed_now: datetime, tz: ZoneInfo) -> None:
+        metrics = {"averageGrade": 2.3, "averageGradeIsProvisional": True}
+        assert build_dashboard(metrics, [], {}, fixed_now, tz).average_grade_is_provisional
+
+    def test_flag_false_is_read(self, fixed_now: datetime, tz: ZoneInfo) -> None:
+        metrics = {"averageGrade": 2.3, "averageGradeIsProvisional": False}
+        assert not build_dashboard(metrics, [], {}, fixed_now, tz).average_grade_is_provisional
+
+    def test_missing_flag_from_an_older_server_counts_as_final(
+        self, fixed_now: datetime, tz: ZoneInfo
+    ) -> None:
+        data = build_dashboard({"averageGrade": 2.3}, [], {}, fixed_now, tz)
+        assert not data.average_grade_is_provisional

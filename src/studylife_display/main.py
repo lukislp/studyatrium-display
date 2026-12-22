@@ -580,6 +580,7 @@ def command_check(settings: Settings) -> int:
         "program_name": data.program_name,
         "ects": {"earned": data.ects.earned, "total": data.ects.total},
         "average_grade": data.average_grade,
+        "average_grade_is_provisional": data.average_grade_is_provisional,
         "forecast": {
             "available": data.forecast.available,
             "already_done": data.forecast.already_done,
