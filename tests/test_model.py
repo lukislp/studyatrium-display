@@ -343,6 +343,24 @@ class TestWeekCalendar:
         assert data.week_goal_days == ((4, "Betriebssysteme"), (6, "Algebra"))
 
 
+class TestNativeAverage:
+    def test_native_average_and_scale_are_read(self, fixed_now: datetime, tz: ZoneInfo) -> None:
+        metrics = {
+            "averageGrade": 2.3,
+            "averageGradeNative": 63.4,
+            "gradeScale": {"kind": "percentage", "min": 0, "max": 100},
+        }
+        data = build_dashboard(metrics, [], {}, fixed_now, tz)
+        assert (data.average_grade_native, data.average_grade_scale) == (63.4, "percentage")
+
+    def test_missing_or_pass_fail_scale_falls_back(self, fixed_now: datetime, tz: ZoneInfo) -> None:
+        old = build_dashboard({"averageGrade": 2.3}, [], {}, fixed_now, tz)
+        assert (old.average_grade_native, old.average_grade_scale) == (None, None)
+        pass_fail = {"averageGradeNative": 1.0, "gradeScale": {"kind": "pass_fail"}}
+        data = build_dashboard(pass_fail, [], {}, fixed_now, tz)
+        assert (data.average_grade_native, data.average_grade_scale) == (None, None)
+
+
 class TestAverageGradeProvisional:
     def test_flag_true_is_read(self, fixed_now: datetime, tz: ZoneInfo) -> None:
         metrics = {"averageGrade": 2.3, "averageGradeIsProvisional": True}

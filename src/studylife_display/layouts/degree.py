@@ -95,21 +95,36 @@ def _draw_ects(
     draw_text(draw, (ECTS_BAR_RIGHT, ECTS_BAR_TOP - 8), percent, fonts.small, anchor="rs")
 
 
+def format_average(data: DashboardData, decimal: str) -> str | None:
+    """The average in the programme's own scale: a German grade with one decimal ("2,3"), a
+    percentage as a whole number ("63 %"), points with at most one decimal ("12,5"). Falls
+    back to the German-scale `average_grade` without a native value (older server). None
+    without any average."""
+    native = data.average_grade_native
+    if native is not None and data.average_grade_scale == "percentage":
+        return f"{round(native)} %"
+    if native is not None and data.average_grade_scale == "points":
+        return f"{round(native, 1):g}".replace(".", decimal)
+    if native is not None and data.average_grade_scale == "german_grade":
+        return f"{native:.1f}".replace(".", decimal)
+    if data.average_grade is None:
+        return None
+    return f"{data.average_grade:.1f}".replace(".", decimal)
+
+
 def _draw_grade_and_forecast(
     draw: ImageDraw.ImageDraw, data: DashboardData, fonts: Fonts, t: dict[str, str]
 ) -> None:
     x = RIGHT_COLUMN_X
     max_width = WIDTH - MARGIN - x
     draw_text(draw, (x, GRADE_LABEL_BASELINE), t["grade_label"], fonts.label)
-    if data.average_grade is None:
+    grade = format_average(data, t["decimal"])
+    if grade is None:
         draw_text(draw, (x, GRADE_VALUE_BASELINE), t["grade_none"], fonts.body)
     else:
-        grade = f"{data.average_grade:.1f}".replace(".", t["decimal"])
         end_x = draw_text(draw, (x, GRADE_VALUE_BASELINE), grade, fonts.value)
         if data.average_grade_is_provisional:
-            draw_text(
-                draw, (end_x + 10, GRADE_VALUE_BASELINE), t["grade_provisional"], fonts.small
-            )
+            draw_text(draw, (end_x + 10, GRADE_VALUE_BASELINE), t["grade_provisional"], fonts.small)
 
     draw_text(
         draw,
@@ -199,12 +214,11 @@ def render_pane(
     draw_text(draw, (right, top + PANE_ECTS_BAR_TOP - 8), percent, fonts.small, anchor="rs")
 
     draw_text(draw, (left, top + PANE_GRADE_LABEL_BASELINE), t["grade_label"], fonts.label)
-    if data.average_grade is None:
+    grade = format_average(data, t["decimal"])
+    if grade is None:
         grade = t["grade_none"]
-    else:
-        grade = f"{data.average_grade:.1f}".replace(".", t["decimal"])
-        if data.average_grade_is_provisional:
-            grade = f"{grade} {t['grade_provisional']}"
+    elif data.average_grade_is_provisional:
+        grade = f"{grade} {t['grade_provisional']}"
     draw_text(draw, (left, top + PANE_GRADE_VALUE_BASELINE), grade, fonts.body)
 
     topics = data.topics

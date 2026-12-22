@@ -11,7 +11,7 @@ from studylife_display.layouts import LAYOUTS
 from studylife_display.layouts.agenda import MAX_ROWS, MORE_BASELINE, row_box
 from studylife_display.layouts.classic import HEATMAP_BOX
 from studylife_display.layouts.common import format_minutes_seconds
-from studylife_display.layouts.degree import ECTS_BAR_BOX
+from studylife_display.layouts.degree import ECTS_BAR_BOX, format_average
 from studylife_display.layouts.exam import HERO_BOX
 from studylife_display.layouts.focus import remaining_seconds
 from studylife_display.layouts.review import STRIP_BOX, format_delta, format_week
@@ -188,6 +188,39 @@ class TestLayouts:
         done = replace(data, forecast=Forecast(True, True, None, 0.0))
         assert differing_fraction(render(done, "de", "degree"), image) > 0.0
 
+    @pytest.mark.parametrize(
+        ("native", "scale", "expected_de", "expected_en"),
+        [
+            (2.34, "german_grade", "2,3", "2.3"),
+            (63.4, "percentage", "63 %", "63 %"),
+            (12.54, "points", "12,5", "12.5"),
+            (12.0, "points", "12", "12"),
+            (None, None, "2,3", "2.3"),
+        ],
+    )
+    def test_format_average_per_scale_with_fallback(
+        self,
+        data: DashboardData,
+        native: float | None,
+        scale: str | None,
+        expected_de: str,
+        expected_en: str,
+    ) -> None:
+        shown = replace(
+            data, average_grade=2.34, average_grade_native=native, average_grade_scale=scale
+        )
+        assert format_average(shown, ",") == expected_de
+        assert format_average(shown, ".") == expected_en
+
+    def test_format_average_is_none_without_any_average(self, data: DashboardData) -> None:
+        bare = replace(data, average_grade=None, average_grade_native=None)
+        assert format_average(bare, ",") is None
+
+    def test_degree_renders_a_percentage_average(self, data: DashboardData) -> None:
+        percent = replace(data, average_grade_native=63.4, average_grade_scale="percentage")
+        german = render(data, "de", "degree")
+        assert differing_fraction(german, render(percent, "de", "degree")) > 0.0
+
     def test_degree_marks_a_provisional_average_and_leaves_a_final_one_alone(
         self, data: DashboardData
     ) -> None:
@@ -201,7 +234,12 @@ class TestLayouts:
                 assert differing_fraction(render(final, language, layout, duo), marked) > 0.0
 
     def test_degree_shows_no_marker_without_an_average(self, data: DashboardData) -> None:
-        none = replace(data, average_grade=None, average_grade_is_provisional=False)
+        none = replace(
+            data,
+            average_grade=None,
+            average_grade_native=None,
+            average_grade_is_provisional=False,
+        )
         flagged = replace(none, average_grade_is_provisional=True)
         plain, marked = render(none, "de", "degree"), render(flagged, "de", "degree")
         assert differing_fraction(plain, marked) == 0.0

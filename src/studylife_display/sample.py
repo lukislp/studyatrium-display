@@ -136,6 +136,8 @@ def sample_payloads(
         },
         "ects": {"earned": 65, "total": 180},
         "averageGrade": 2.3,
+        "averageGradeNative": 2.3,
+        "gradeScale": {"kind": "german_grade", "min": 1, "max": 5, "higherIsBetter": False},
         "forecast": {
             "available": True,
             "alreadyDone": False,
