@@ -33,6 +33,9 @@ YEAR_WEEKS = 53
 NOTES_KEPT = 3
 NOTE_EXCERPT_CHARS = 400
 
+# Grading-scale kinds whose native average the degree layout can show (pass_fail has none).
+NATIVE_SCALE_KINDS = frozenset({"german_grade", "percentage", "points"})
+
 # Every JSON field read from each endpoint, in dotted notation ("[]" = each list element).
 # Keep in sync with build_dashboard; the test fails if the two disagree.
 USED_FIELDS: dict[str, frozenset[str]] = {
@@ -71,6 +74,10 @@ USED_FIELDS: dict[str, frozenset[str]] = {
             "ects.earned",
             "ects.total",
             "averageGrade",
+            "averageGradeIsProvisional",
+            "averageGradeNative",
+            "gradeScale",
+            "gradeScale.kind",
             "forecast",
             "forecast.available",
             "forecast.alreadyDone",
@@ -345,6 +352,14 @@ class DashboardData:
     # gate is not met) and topic progress.
     ects: Ects
     average_grade: float | None
+    # The average in the programme's own scale and that scale's kind (german_grade,
+    # percentage or points); both None from a server older than 5.8.0 or for a scale
+    # without a meaningful average (pass_fail), then `average_grade` is shown.
+    average_grade_native: float | None
+    average_grade_scale: str | None
+    # True when the average is only a preview that does not count towards the final result
+    # (every graded course lies in a period weighted 0); False from an older server.
+    average_grade_is_provisional: bool
     forecast: Forecast
     neglected_course: NeglectedCourse | None
     topics: Topics
@@ -888,6 +903,10 @@ def build_dashboard(
     program = _as_dict(metrics.get("program"))
     program_name = program.get("name")
     ects = _as_dict(metrics.get("ects"))
+    grade_scale = metrics.get("gradeScale")
+    scale_kind = _as_dict(grade_scale).get("kind")
+    native = _optional_float(metrics.get("averageGradeNative"))
+    native_scale = scale_kind if scale_kind in NATIVE_SCALE_KINDS and native is not None else None
     topics = _as_dict(metrics.get("topics"))
     upcoming = _upcoming_goals(metrics, tz)
 
@@ -907,6 +926,9 @@ def build_dashboard(
         program_name=str(program_name) if program_name else None,
         ects=Ects(earned=_as_float(ects.get("earned")), total=_as_float(ects.get("total"))),
         average_grade=_optional_float(metrics.get("averageGrade")),
+        average_grade_native=native if native_scale else None,
+        average_grade_scale=native_scale,
+        average_grade_is_provisional=metrics.get("averageGradeIsProvisional") is True,
         forecast=_forecast(metrics, tz),
         neglected_course=_neglected_course(metrics, tz),
         topics=Topics(
